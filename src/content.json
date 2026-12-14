@@ -1,0 +1,26 @@
+{
+  "es": {
+    "title": "¿Por qué el cielo es azul?",
+    "subtitle": "La luz del Sol esconde un pequeño truco",
+    "scenes": [
+      "La luz del Sol parece blanca, pero contiene muchos colores.",
+      "Al entrar en la atmósfera, la luz choca con moléculas del aire.",
+      "La luz azul se dispersa mucho más que la luz roja.",
+      "Por eso vemos el cielo azul cuando el Sol está alto."
+    ],
+    "fact": "El cielo no es azul por el color del océano: es por cómo se dispersa la luz.",
+    "accent": "#72D6FF"
+  },
+  "en": {
+    "title": "Why is the sky blue?",
+    "subtitle": "Sunlight hides a fascinating trick",
+    "scenes": [
+      "Sunlight looks white, but it contains many different colors.",
+      "As it enters the atmosphere, light meets tiny air molecules.",
+      "Blue light is scattered much more strongly than red light.",
+      "That scattered blue light reaches our eyes from every direction."
+    ],
+    "fact": "The sky is not blue because of the ocean. It is about how light scatters.",
+    "accent": "#72D6FF"
+  }
+}
