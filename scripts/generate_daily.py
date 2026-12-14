@@ -49,7 +49,7 @@ async def main():
     await make_voice(narration(topic["en"]), "en-US-GuyNeural", PUBLIC / "audio-en.mp3")
     for lang in ("es", "en"):
         item = topic[lang]
-        description = item["subtitle"] + "\\n\\n" + item["fact"] + "\\n\\nSource: " + topic["source"] + "\\n\\n#DatosDiarios #Curiosidades #Shorts"
+        description = item["subtitle"] + "\n\n" + item["fact"] + "\n\nSource: " + topic["source"] + "\n\n#DatosDiarios #Curiosidades #Shorts"
         meta = {"title": item["title"] + " | DatosDiarios", "description": description, "source": topic["source"], "language": lang, "date": now.date().isoformat()}
         (OUT / f"metadata-{lang}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Generated bilingual content for {now.date().isoformat()}: {topic['es']['title']}")
