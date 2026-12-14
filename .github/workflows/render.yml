@@ -38,6 +38,15 @@ jobs:
         run: python scripts/generate_daily.py
       - name: Render Spanish and English MP4 files
         run: npm run render:all
+      - name: Upload and schedule videos on YouTube (optional)
+        if: ${{ vars.YOUTUBE_UPLOAD_ENABLED == 'true' }}
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          python -m pip install google-api-python-client google-auth
+          python scripts/upload_youtube.py
       - name: Upload videos and metadata
         uses: actions/upload-artifact@v4
         with:
