@@ -2,10 +2,12 @@
   "name": "datosdiarios",
   "version": "1.0.0",
   "private": true,
-  "description": "Plantilla de animación 2D para el canal DatosDiarios",
+  "description": "Plantilla de animación 2D bilingüe para DatosDiarios",
   "scripts": {
     "start": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts DatosDiarios out/datosdiarios.mp4"
+    "render:es": "remotion render src/index.ts DatosDiariosES out/datosdiarios-es.mp4",
+    "render:en": "remotion render src/index.ts DatosDiariosEN out/datosdiarios-en.mp4",
+    "render:all": "npm run render:es && npm run render:en"
   },
   "dependencies": {
     "@remotion/cli": "4.0.350",
