@@ -1,10 +1,13 @@
-name: Render DatosDiarios video
+name: Daily DatosDiarios videos
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * *"
   push:
     paths:
       - "src/**"
+      - "scripts/**"
       - "package.json"
       - "tsconfig.json"
       - ".github/workflows/render.yml"
@@ -13,24 +16,36 @@ permissions:
   contents: read
 
 jobs:
-  render:
+  generate-and-render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install dependencies
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Node dependencies
         run: npm install
-      - name: Render MP4
-        run: npm run render
-      - name: Upload MP4 artifact
+      - name: Install voice generator
+        run: python -m pip install --upgrade pip edge-tts
+      - name: Generate daily scripts and voiceovers
+        run: python scripts/generate_daily.py
+      - name: Render Spanish and English MP4 files
+        run: npm run render:all
+      - name: Upload videos and metadata
         uses: actions/upload-artifact@v4
         with:
-          name: datosdiarios-video
-          path: out/datosdiarios.mp4
+          name: datosdiarios-videos
+          path: |
+            out/datosdiarios-es.mp4
+            out/datosdiarios-en.mp4
+            out/metadata-es.json
+            out/metadata-en.json
           if-no-files-found: error
           retention-days: 7
