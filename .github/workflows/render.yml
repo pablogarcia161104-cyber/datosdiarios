@@ -4,13 +4,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "0 7 * * *"
-  push:
-    paths:
-      - "src/**"
-      - "scripts/**"
-      - "package.json"
-      - "tsconfig.json"
-      - ".github/workflows/render.yml"
 
 permissions:
   contents: read
