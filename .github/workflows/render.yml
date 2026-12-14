@@ -32,6 +32,7 @@ jobs:
       - name: Render Spanish and English MP4 files
         run: npm run render:all
       - name: Upload and schedule videos on YouTube (optional)
+        continue-on-error: true
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
