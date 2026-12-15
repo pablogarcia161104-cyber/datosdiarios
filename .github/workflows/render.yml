@@ -31,8 +31,7 @@ jobs:
         run: python scripts/generate_daily.py
       - name: Render Spanish and English MP4 files
         run: npm run render:all
-      - name: Upload and schedule videos on YouTube (optional)
-        continue-on-error: true
+      - name: Upload and schedule videos on YouTube
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -40,11 +39,12 @@ jobs:
         run: |
           if [ -z "$YOUTUBE_REFRESH_TOKEN" ]; then
             echo "YouTube OAuth secrets are not configured; videos will remain as downloadable artifacts."
-            exit 0
+            exit 1
           fi
           python -m pip install google-api-python-client google-auth
           python scripts/upload_youtube.py
       - name: Upload videos and metadata
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: datosdiarios-videos
