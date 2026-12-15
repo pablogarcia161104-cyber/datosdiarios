@@ -33,7 +33,7 @@ def main():
     )
     youtube = build("youtube", "v3", credentials=credentials, cache_discovery=False)
 
-    for index, lang in enumerate(("es", "en")):
+    for index, lang in enumerate(("es",)):
         video = OUT / f"datosdiarios-{lang}.mp4"
         metadata = json.loads((OUT / f"metadata-{lang}.json").read_text(encoding="utf-8"))
         if not video.exists():
