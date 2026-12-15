@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 
-type Props = {title:string; subtitle:string; fact:string; scenes:string[]; accent?:string; audioFile?:string; language?:'es'|'en'};
+type Props = {title:string; subtitle:string; fact:string; scenes:string[]; accent?:string; audioFile?:string; language?:'es'|'en'; character?:string};
 
 const palettes = [
   {sky:['#72C9F5','#D9F2FF'], ground:'#70A96B', hill:'#4E8B69', glow:'#FFE7A0'},
@@ -18,31 +18,55 @@ const Cloud: React.FC<{x:number;y:number;s:number;speed:number}> = ({x,y,s,speed
   </g>;
 };
 
-const Character: React.FC<{frame:number;accent:string; mood:number}> = ({frame,accent,mood}) => {
+const Character: React.FC<{frame:number;accent:string; mood:number; characterType?:string}> = ({frame,accent,mood,characterType='explorer'}) => {
   const bob=Math.sin(frame/8)*9;
   const swing=Math.sin(frame/7)*18;
-  return <svg viewBox="0 0 360 500" width="100%" height="100%" style={{overflow:'visible',filter:'drop-shadow(0 22px 18px #18344A55)'}}>
-    <defs>
-      <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FFE0BD"/><stop offset="1" stopColor="#D99A70"/></linearGradient>
-      <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop stopColor={accent}/><stop offset="1" stopColor="#315D9D"/></linearGradient>
-      <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#4A2A22"/><stop offset="1" stopColor="#1B1822"/></linearGradient>
-    </defs>
+  const face=<g>
+    <ellipse cx="180" cy="119" rx="72" ry="78" fill="#FFE0BD" stroke="#C88968" strokeWidth="3"/>
+    <path d="M108 116 Q100 38 169 30 Q244 20 254 92 Q220 62 199 73 Q158 45 126 100Z" fill="#3B2927"/>
+    <ellipse cx="151" cy="126" rx="8" ry="12" fill="#26364D"/><ellipse cx="208" cy="126" rx="8" ry="12" fill="#26364D"/>
+    <circle cx="153" cy="121" r="3" fill="white"/><circle cx="210" cy="121" r="3" fill="white"/>
+    <path d={mood%2===0?"M155 164 Q181 188 208 163":"M155 165 Q181 150 208 165"} stroke="#9D4F4C" strokeWidth="6" strokeLinecap="round" fill="none"/>
+    <ellipse cx="126" cy="151" rx="13" ry="7" fill="#E88D83" opacity=".5"/><ellipse cx="232" cy="151" rx="13" ry="7" fill="#E88D83" opacity=".5"/>
+  </g>;
+  if(characterType==='octopus') return <svg viewBox="0 0 440 500" width="100%" height="100%" style={{overflow:'visible',filter:'drop-shadow(0 22px 18px #18344A55)'}}>
+    <defs><radialGradient id="octo"><stop stopColor="#FFB1A8"/><stop offset="1" stopColor="#C94F75"/></radialGradient></defs>
     <g transform={`translate(0 ${bob})`}>
-      <path d={`M142 360 Q115 405 112 466`} stroke="#26364D" strokeWidth="30" strokeLinecap="round" fill="none" transform={`rotate(${swing/3} 142 360)`}/>
-      <path d={`M218 360 Q247 410 252 466`} stroke="#26364D" strokeWidth="30" strokeLinecap="round" fill="none" transform={`rotate(${-swing/3} 218 360)`}/>
+      {Array.from({length:8},(_,i)=><path key={i} d={`M220 280 C${80+i*20} 350 ${55+i*18} 420 ${85+i*30} 460`} stroke="url(#octo)" strokeWidth="27" strokeLinecap="round" fill="none" transform={`rotate(${Math.sin(frame/10+i)*13} 220 280)`}/>)}
+      <ellipse cx="220" cy="215" rx="135" ry="132" fill="url(#octo)" stroke="#A53E68" strokeWidth="5"/>
+      <ellipse cx="174" cy="207" rx="15" ry="22" fill="#2C3040"/><ellipse cx="265" cy="207" rx="15" ry="22" fill="#2C3040"/>
+      <circle cx="179" cy="199" r="5" fill="white"/><circle cx="270" cy="199" r="5" fill="white"/>
+      <path d="M190 258 Q220 281 249 258" stroke="#87344F" strokeWidth="9" strokeLinecap="round" fill="none"/>
+      {Array.from({length:10},(_,i)=><circle key={i} cx={110+(i%5)*55} cy={330+Math.floor(i/5)*55} r="9" fill="#FFD4D2" opacity=".8"/>)}
+      <path d="M125 110 Q150 45 220 75 Q290 45 315 110" fill="none" stroke="#F7C1D0" strokeWidth="16" strokeLinecap="round"/>
+    </g>
+  </svg>;
+  if(characterType==='banana') return <svg viewBox="0 0 400 520" width="100%" height="100%" style={{overflow:'visible',filter:'drop-shadow(0 22px 18px #18344A55)'}}>
+    <g transform={`translate(0 ${bob}) rotate(${Math.sin(frame/15)*4} 200 260)`}>
+      <path d="M150 70 Q205 35 255 82 Q265 120 242 157 Q335 230 310 344 Q288 470 164 464 Q60 455 62 348 Q68 258 145 185 Q174 145 150 70Z" fill="#FFD94D" stroke="#C99A25" strokeWidth="9"/>
+      <path d="M150 70 Q174 52 202 63" stroke="#6D5133" strokeWidth="18" strokeLinecap="round"/>
+      <path d="M164 184 Q200 146 245 170" stroke="#FFF0A1" strokeWidth="13" fill="none" opacity=".8"/>
+      <ellipse cx="157" cy="274" rx="12" ry="17" fill="#26364D"/><ellipse cx="230" cy="274" rx="12" ry="17" fill="#26364D"/>
+      <circle cx="160" cy="268" r="4" fill="white"/><circle cx="233" cy="268" r="4" fill="white"/>
+      <path d="M174 321 Q199 346 226 319" stroke="#8E5226" strokeWidth="8" strokeLinecap="round" fill="none"/>
+      <path d="M112 350 Q70 372 80 411 M267 350 Q310 372 300 411" stroke="#D59D23" strokeWidth="20" strokeLinecap="round" fill="none"/>
+      <path d="M165 455 L148 485 M224 455 L241 485" stroke="#38475A" strokeWidth="24" strokeLinecap="round"/>
+    </g>
+  </svg>;
+  const astronaut=characterType==='astronaut';
+  const scientist=characterType==='scientist';
+  return <svg viewBox="0 0 360 500" width="100%" height="100%" style={{overflow:'visible',filter:'drop-shadow(0 22px 18px #18344A55)'}}>
+    <defs><linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop stopColor={scientist?'#FFFFFF':accent}/><stop offset="1" stopColor={scientist?'#B9D9E8':'#315D9D'}/></linearGradient></defs>
+    <g transform={`translate(0 ${bob})`}>
+      <path d="M142 360 Q115 405 112 466 M218 360 Q247 410 252 466" stroke="#26364D" strokeWidth="30" strokeLinecap="round" fill="none"/>
       <ellipse cx="105" cy="472" rx="39" ry="17" fill="#F4F0E9"/><ellipse cx="258" cy="472" rx="39" ry="17" fill="#F4F0E9"/>
-      <path d={`M130 218 Q180 195 230 218 L250 370 Q180 402 110 370 Z`} fill="url(#shirt)" stroke="#FFFFFF" strokeOpacity=".35" strokeWidth="4"/>
-      <path d="M126 238 Q76 270 82 330" stroke="url(#skin)" strokeWidth="28" strokeLinecap="round" fill="none" transform={`rotate(${swing} 126 238)`}/>
-      <path d="M234 238 Q286 270 278 330" stroke="url(#skin)" strokeWidth="28" strokeLinecap="round" fill="none" transform={`rotate(${-swing} 234 238)`}/>
-      <circle cx="80" cy="333" r="15" fill="url(#skin)"/><circle cx="280" cy="333" r="15" fill="url(#skin)"/>
-      <rect x="158" y="185" width="44" height="48" rx="18" fill="url(#skin)"/>
-      <ellipse cx="180" cy="119" rx="82" ry="91" fill="url(#skin)" stroke="#C88968" strokeWidth="3"/>
-      <path d="M99 117 Q88 30 166 24 Q250 10 263 93 Q231 64 207 73 Q164 42 125 99 L112 145 Z" fill="url(#hair)"/>
-      <path d="M105 105 Q112 40 170 37 Q218 31 246 69" stroke="#745045" strokeWidth="8" fill="none" opacity=".5"/>
-      <ellipse cx="150" cy="126" rx="9" ry="13" fill="#2C3040"/><ellipse cx="211" cy="126" rx="9" ry="13" fill="#2C3040"/>
-      <circle cx="153" cy="121" r="3" fill="white"/><circle cx="214" cy="121" r="3" fill="white"/>
-      <path d={mood%2===0?"M155 164 Q181 188 208 163":"M155 165 Q181 150 208 165"} stroke="#9D4F4C" strokeWidth="6" strokeLinecap="round" fill="none"/>
-      <ellipse cx="126" cy="151" rx="15" ry="8" fill="#E88D83" opacity=".45"/><ellipse cx="232" cy="151" rx="15" ry="8" fill="#E88D83" opacity=".45"/>
+      <path d="M130 218 Q180 195 230 218 L250 370 Q180 402 110 370 Z" fill="url(#shirt)" stroke="#FFFFFF" strokeOpacity=".6" strokeWidth="4"/>
+      {scientist?<g><path d="M145 218 L180 280 L215 218 L235 370 L125 370Z" fill="#F7FBFF" stroke="#B8D3E2" strokeWidth="4"/><path d="M180 280 L180 370" stroke="#9AB9CB" strokeWidth="4"/><rect x="194" y="306" width="22" height="35" rx="5" fill="#7AB3D4"/></g>:null}
+      {astronaut?<g><circle cx="180" cy="126" r="111" fill="#DDF5FF" fillOpacity=".28" stroke="#F5FBFF" strokeWidth="17"/><path d="M110 100 Q180 32 250 100" fill="none" stroke="#FFFFFF" strokeWidth="8" opacity=".8"/><rect x="138" y="280" width="84" height="55" rx="14" fill="#EAF5F8" stroke="#8FB7C8" strokeWidth="5"/><circle cx="180" cy="308" r="12" fill="#58B8D8"/></g>:null}
+      <path d="M126 238 Q76 270 82 330 M234 238 Q286 270 278 330" stroke="#FFE0BD" strokeWidth="28" strokeLinecap="round" fill="none" transform={`rotate(${swing} 126 238)`}/>
+      <rect x="158" y="185" width="44" height="48" rx="18" fill="#FFE0BD"/>
+      {face}
+      {scientist?<g><path d="M104 98 Q180 15 256 98" fill="none" stroke="#FFFFFF" strokeWidth="18"/><circle cx="180" cy="43" r="12" fill="#E6F4FA"/></g>:null}
     </g>
   </svg>;
 };
@@ -87,7 +111,7 @@ const Scene: React.FC<{text:string;index:number;accent:string;language:'es'|'en'
   const sway=Math.sin(f/13)*5;
   return <AbsoluteFill>
     <div style={{position:'absolute',left:-30,bottom:330,width:510,height:740,transform:`translateY(${sway}px) rotate(-2deg)`}}>
-      <Character frame={f} accent={accent} mood={index}/>
+      <Character frame={f} accent={accent} mood={index} characterType={character}/>
     </div>
     <div style={{position:'absolute',right:52,top:570,width:420,height:520,borderRadius:42,background:'linear-gradient(145deg,#FFFFFFE8,#DCEBF2D9)',boxShadow:'0 25px 65px #18364B44',border:'2px solid #FFFFFFAA',padding:38,display:'flex',flexDirection:'column',justifyContent:'center',opacity:fade,transform:`translateY(${rise}px)`}}>
       <div style={{fontSize:22,fontWeight:900,letterSpacing:4,color:'#477D9A',marginBottom:24}}>{language==='es'?'DATO':'FACT'} 0{index+1}</div>
@@ -110,11 +134,11 @@ const Outro: React.FC<{fact:string;accent:string;language:'es'|'en'}> = ({fact,a
       <div style={{fontSize:29,color:'#426A80',fontWeight:700,marginTop:48}}>{language==='es'?'Síguenos para descubrir más':'Follow for more facts'}</div>
       <div style={{height:10,width:160,background:accent,borderRadius:20,marginTop:30}}/>
     </div>
-    <div style={{position:'absolute',left:0,bottom:250,width:390,height:560}}><Character frame={f} accent={accent} mood={0}/></div>
+    <div style={{position:'absolute',left:0,bottom:250,width:390,height:560}}><Character frame={f} accent={accent} mood={0} characterType={character}/></div>
   </AbsoluteFill>;
 };
 
-export const DatosDiariosVideo: React.FC<Props> = ({title,subtitle,fact,scenes,accent='#72D6FF',audioFile,language='es'}) => {
+export const DatosDiariosVideo: React.FC<Props> = ({title,subtitle,fact,scenes,accent='#72D6FF',audioFile,language='es',character='explorer'}) => {
   const intro=105, sceneDuration=165, outro=135;
   return <AbsoluteFill style={{fontFamily:'Arial, sans-serif'}}>
     <World accent={accent} scene={0}/>
